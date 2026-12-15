@@ -1,5 +1,10 @@
+
 pipeline {
     agent any
+
+    environment {
+        DOCKER_IMAGE = "diguvintikavyasree/nexa-ai"
+    }
 
     stages {
         stage('Checkout') {
@@ -11,14 +16,25 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t nexa-ai:latest .'
+                sh 'docker build -t ${DOCKER_IMAGE}:latest .'
             }
         }
 
-        stage('Verify Docker Image') {
+        stage('Docker Hub Login & Push') {
             steps {
-                sh 'docker images nexa-ai'
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    sh '''
+                        echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+                        docker push ${DOCKER_IMAGE}:latest
+                        docker logout
+                    '''
+                }
             }
         }
     }
 }
+
