@@ -1,0 +1,27 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: nexa-ai-deployment
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: nexa-ai
+
+  template:
+    metadata:
+      labels:
+        app: nexa-ai
+
+    spec:
+      containers:
+        - name: nexa-ai
+          image: diguvintikavyasree/nexa-ai:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
+
