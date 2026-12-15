@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7fc">
+  <meta name="description" content="Nexa AI — a little inspiration, a clearer answer, a new possibility. Your thoughtfully designed AI chat workspace.">
+  <title>Nexa AI — Your everyday thinking partner</title>
+  <style>
+:root{color-scheme:light;--bg:#fcfbfe;--sidebar:#f6f5fa;--surface:#fff;--text:#292733;--muted:#898692;--subtle:#aaa6b4;--line:#eae7f0;--purple:#8560db;--purple-dark:#704ac6;--purple-soft:#efe9fa;--hover:#eeebf4;--shadow:0 6px 24px #35245e06;--user:#f0eafa}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;color:var(--text);background:var(--bg);height:100dvh;display:flex;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,textarea,select{font:inherit}
+button,a,textarea,select{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button{color:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #aa8be4;outline-offset:4px}
+button:disabled{cursor:default}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.icon-library{position:absolute;width:0;height:0;overflow:hidden}
+.sidebar{width:268px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:31px 21px 18px;transition:margin .25s ease;z-index:30}
+.brand-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-size:25px;font-weight:700;letter-spacing:-1.1px}
+.brand-ai{font-weight:400;color:#777080}
+.brand-mark{display:grid;place-items:center;background:var(--purple);border-radius:11px;width:36px;height:36px;color:white;box-shadow:0 4px 9px #8a64d726}
+.brand-mark svg{width:25px;height:25px}
+.icon-button{width:32px;height:32px;padding:6px;border:0;border-radius:7px;display:inline-flex;justify-content:center;align-items:center;color:var(--muted);background:transparent;transition:background .18s,color .18s}
+.icon-button:hover{background:var(--hover);color:var(--purple)}
+.collapse-button svg{width:18px}
+.new-chat{display:flex;align-items:center;gap:10px;background:var(--purple);border:1px solid transparent;color:#fff;padding:12px 13px;border-radius:9px;font-weight:500;box-shadow:0 4px 9px #8a64d71a;transition:background .2s,transform .2s}
+.new-chat:hover{background:var(--purple-dark);transform:translateY(-1px)}
+.new-chat svg{width:18px}
+.shortcut{margin-left:auto;font-size:11px;font-weight:400;border:1px solid #ffffff3b;background:#ffffff0d;border-radius:4px;padding:2px 5px;color:#f2eafb}
+.history-heading{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:1.2px;margin:34px 9px 16px}
+.history-heading>span:last-child{letter-spacing:0;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-weight:400}
+.history{flex:1;overflow:auto;min-height:60px}
+.history-label{color:var(--subtle);font-size:11px;margin:14px 10px 7px}
+.history-item{width:100%;display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left;padding:11px 10px;border-radius:7px;color:#797581;font-size:12px;transition:background .2s}
+.history-item svg{width:16px;height:16px;color:#a49aaa}
+.history-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.history-item:hover,.history-item.active{color:var(--purple-dark);background:var(--purple-soft)}
+.history-item.active svg{color:var(--purple)}
+.history-empty{font-size:12px;color:var(--muted);line-height:1.7;padding:0 10px}
+.sidebar-bottom{margin-top:20px}
+.inspiration-card{position:relative;overflow:hidden;border:1px solid #e8e0f3;background:linear-gradient(120deg,#eee7fa80,#f2edf760);padding:16px;border-radius:11px;margin-bottom:20px}
+.mini-spark{color:var(--purple);display:block;height:24px}
+.mini-spark svg{width:18px}
+.inspiration-card h3{max-width:155px;font-size:13px;font-weight:600;line-height:1.65;margin:6px 0}
+.inspiration-card p{color:var(--muted);font-size:11px;line-height:1.8;margin:3px 0 0;max-width:172px}
+.card-decoration{position:absolute;right:5px;top:15px;font-size:85px;color:#cbb6ed40;transform:rotate(15deg)}
+.sidebar-item{display:flex;align-items:center;gap:11px;width:100%;padding:11px 9px;background:transparent;border:0;border-radius:7px;font-size:12px;color:#77717f;text-align:left}
+.sidebar-item:hover{background:var(--hover)}
+.sidebar-item svg{width:17px;height:17px}
+.sidebar-item .trailing{margin-left:auto;width:14px}
+.theme-switch{margin-left:auto;width:28px;height:16px;background:#dcd8e4;border-radius:20px;padding:2px}
+.theme-switch span{display:block;width:12px;height:12px;background:white;border-radius:50%;box-shadow:0 1px 2px #0001;transition:transform .2s}
+.profile{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:20px 2px 6px;margin-top:12px}
+.avatar{width:35px;height:35px;border:3px solid var(--surface);background:#e8ddf6;color:#825ca5;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;flex-shrink:0}
+.profile>div{display:flex;flex-direction:column;gap:4px}
+.profile strong{font-weight:600;font-size:12px}
+.profile div>span{font-size:10px;color:var(--muted)}
+.profile-badge{margin-left:auto;font-size:9px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 7px}
+.sidebar-footnote{text-align:center;font-size:9px;color:var(--subtle);margin-top:18px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 53% 40%,#f0ebfb55,transparent 58%),var(--bg)}
+.topbar{height:79px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 36px;border-bottom:1px solid var(--line);gap:20px}
+.topbar-left{display:flex;align-items:center;gap:15px;min-width:0;font-size:11px}
+.workspace-name{color:var(--muted);white-space:nowrap}
+.breadcrumb-divider{color:#c7c1d0}
+.current-title{font-weight:500;color:#716b7c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:350px}
+.demo-badge{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 10px;color:var(--muted);font-size:10px;white-space:nowrap}
+.demo-badge>span{width:5px;height:5px;background:#8cb7a0;border-radius:50%}
+#open-sidebar{display:none}
+.conversation-scroll{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d8d0e7 transparent}
+.welcome{width:min(100%,800px);margin:0 auto;text-align:center;padding:56px 32px 30px;animation:arrive .5s ease}
+.welcome-emblem{position:relative;display:grid;place-items:center;margin:0 auto 26px;width:70px;height:70px;background:linear-gradient(150deg,#fff,#eee5fb);border:1px solid #e9dff8;border-radius:22px;color:var(--purple);box-shadow:0 6px 22px #8a64d70d,inset 0 0 0 5px #ffffff70;transform:rotate(-7deg)}
+.welcome-emblem>svg{width:38px;height:38px;transform:rotate(7deg)}
+.little-star{position:absolute;color:#a786d9}
+.star-one{right:-13px;top:3px;font-size:17px}
+.star-two{left:-13px;bottom:2px;font-size:11px;color:#c8b3e8}
+.eyebrow{font-size:9px;letter-spacing:1.8px;font-weight:600;color:#9d8caf}
+h1{font-size:42px;font-weight:600;line-height:1.24;letter-spacing:-1.6px;margin:17px 0 15px}
+h1>span{color:var(--purple)}
+.welcome-subtitle{color:var(--muted);font-size:12px;line-height:1.8;margin:0}
+.mobile-break{display:none}
+.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:34px auto 0;text-align:left}
+.suggestion{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 19px 16px;position:relative;text-align:left;box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
+.suggestion:hover{transform:translateY(-3px);border-color:#cdb9eb;box-shadow:0 7px 22px #7651ac0c}
+.suggestion-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:9px}
+.suggestion-icon svg{width:17px;height:17px}
+.purple{background:#f1eafb;color:#9a78ce}.blue{background:#eaf1fc;color:#779cd7}.peach{background:#fff1e6;color:#dba16b}.green{background:#e9f4f0;color:#7aab98}
+.suggestion-arrow{position:absolute;right:18px;top:23px;width:14px;height:14px;color:#b9b2c2;transition:transform .2s}
+.suggestion:hover .suggestion-arrow{transform:translate(2px,-2px);color:var(--purple)}
+.suggestion h2{font-size:12px;font-weight:600;margin:13px 0 6px}
+.suggestion p{font-size:10px;color:var(--muted);margin:0;line-height:1.6}
+.suggestion-example{display:block;border-top:1px solid var(--line);padding-top:11px;margin-top:13px;font-size:9px;color:#a29aa9}
+.welcome-note{display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;color:var(--subtle);margin:23px 0 0}
+.welcome-note svg{width:12px;height:12px;color:#ac95cd}
+.composer-area{flex-shrink:0;padding:14px 36px 22px}
+.composer-wrap{max-width:736px;margin:0 auto}
+.composer{background:var(--surface);border:1px solid #e0d9eb;border-radius:15px;padding:16px 14px 11px;box-shadow:0 3px 5px #35245e02,0 6px 28px #35245e04;transition:border-color .2s,box-shadow .2s}
+.composer:focus-within{border-color:#b9a2e0;box-shadow:0 0 0 3px #a880d30a,0 6px 28px #35245e04}
+textarea{resize:none;display:block;width:100%;min-height:30px;max-height:160px;padding:0 4px;border:0;outline:0;background:transparent;color:var(--text);font-size:12px;line-height:1.7;scrollbar-width:thin}
+textarea::placeholder{color:#aaa2b2}
+.composer-toolbar,.composer-tools{display:flex;align-items:center}
+.composer-toolbar{justify-content:space-between;margin-top:7px}
+.composer-tools{gap:9px}
+.composer-tools .icon-button{width:28px;height:28px;padding:5px}
+.composer-tools .icon-button svg{width:17px;height:17px}
+.tool-divider{height:14px;width:1px;background:var(--line);margin:0 3px}
+.model-label{display:flex;align-items:center;gap:5px;font-size:10px;color:#88808f}
+.model-label svg{width:12px;height:12px;color:#a28bba}
+.model-version{font-size:8px;margin-left:2px;color:#a49bac;background:var(--sidebar);padding:2px 5px;border-radius:4px}
+.enter-hint{font-size:9px;color:#b7afbf;margin-right:4px}
+.send-button{width:32px;height:32px;border:0;border-radius:9px;display:grid;place-items:center;background:var(--purple);color:white;transition:background .2s,transform .2s}
+.send-button:disabled{background:#b49adf;color:#f8f3ff}
+.send-button:not(:disabled):hover{background:var(--purple-dark);transform:translateY(-1px)}
+.send-button svg{width:19px;height:19px}
+.composer-footer{display:flex;justify-content:space-between;gap:10px;margin:13px 2px 0;font-size:8px;color:#aaa2b3;line-height:1.5}
+.privacy-note{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.privacy-note svg{height:11px;width:11px}
+.messages{width:min(100%,800px);margin:auto;padding:35px 32px 24px}
+.message{display:flex;gap:13px;margin-bottom:28px;animation:arrive .25s ease}
+.message-avatar{width:30px;height:30px;border-radius:9px;background:var(--purple-soft);color:var(--purple);display:grid;place-items:center;flex-shrink:0;font-size:10px;font-weight:600}
+.message-avatar svg{width:19px;height:19px}
+.message-content{min-width:0;max-width:calc(100% - 44px)}
+.message-name{display:block;font-size:10px;font-weight:600;margin:1px 0 8px;color:var(--muted)}
+.message-bubble{font-size:13px;line-height:1.85;overflow-wrap:anywhere;white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:0 13px 13px;padding:14px 18px}
+.message.user{flex-direction:row-reverse}
+.user .message-avatar{background:#e8ddf6;color:#825ca5}
+.user .message-name{text-align:right}
+.user .message-bubble{background:var(--user);border-color:transparent;border-radius:13px 0 13px 13px}
+.message-bubble pre{white-space:pre-wrap;background:var(--sidebar);padding:12px;border:1px solid var(--line);border-radius:7px;font-size:11px;line-height:1.7;overflow-x:auto;margin:10px 0}
+.copy-button{margin-top:4px;width:25px;height:25px}
+.copy-button svg{width:13px;height:13px}
+.typing-bubble{display:flex;align-items:center;gap:5px;min-height:45px;padding:15px 20px}
+.typing-bubble span{width:5px;height:5px;background:#af94d4;border-radius:50%;animation:pulse 1.2s infinite}
+.typing-bubble span:nth-child(2){animation-delay:.15s}.typing-bubble span:nth-child(3){animation-delay:.3s}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:60;background:var(--text);color:var(--surface);box-shadow:0 5px 25px #0002;border-radius:10px;padding:13px 20px;font-size:12px;max-width:90%;text-align:center;line-height:1.6}
+dialog{width:min(440px,calc(100% - 32px));background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:18px;padding:27px;box-shadow:0 20px 80px #20113526}
+dialog::backdrop{background:#20113555;backdrop-filter:blur(4px)}
+.dialog-heading{display:flex;align-items:center;justify-content:space-between}
+.dialog-heading h2{font-size:23px;letter-spacing:-.7px;margin:9px 0 26px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding:23px 0}
+.setting-row strong{display:block;font-size:13px;font-weight:500}.setting-row small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+select{border:1px solid var(--line);background:var(--sidebar);color:var(--text);padding:8px 12px;border-radius:7px;font-size:12px}
+.settings-note{display:flex;gap:10px;padding:12px;background:var(--sidebar);border-radius:9px;color:var(--muted)}
+.settings-note svg{width:17px;height:17px;margin-top:3px}
+.settings-note p{font-size:11px;line-height:1.8;margin:0}
+.clear-history{border:1px solid var(--line);background:transparent;color:#b56b7a;border-radius:8px;padding:10px 12px;margin-top:24px;font-size:11px}
+.clear-history:hover{background:#bd6d7510}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+body.sidebar-collapsed .sidebar{margin-left:-268px}
+body.sidebar-collapsed #open-sidebar{display:inline-flex}
+[data-theme="dark"]{color-scheme:dark;--bg:#18171e;--sidebar:#1e1c25;--surface:#23212c;--text:#eeeaf5;--muted:#a19aac;--subtle:#777080;--line:#322d3e;--purple:#b18be9;--purple-dark:#9b74d4;--purple-soft:#322740;--hover:#2c2737;--user:#332941;--shadow:0 6px 24px #0001}
+[data-theme="dark"] .main{background:radial-gradient(ellipse at 53% 40%,#37224522,transparent 58%),var(--bg)}
+[data-theme="dark"] .inspiration-card{background:linear-gradient(120deg,#382a49,#282232);border-color:#42344f}
+[data-theme="dark"] .welcome-emblem{background:linear-gradient(150deg,#34283f,#282130);border-color:#4b385e;box-shadow:0 6px 22px #0001,inset 0 0 0 5px #ffffff03}
+[data-theme="dark"] .brand-ai,[data-theme="dark"] .current-title,[data-theme="dark"] .sidebar-item{color:#b4a9c2}
+[data-theme="dark"] .theme-switch{background:var(--purple)}
+[data-theme="dark"] .theme-switch span{transform:translateX(12px)}
+[data-theme="dark"] .purple{background:#392b4a;color:#c2a0ee}
+[data-theme="dark"] .blue{background:#26334a;color:#94b3e8}
+[data-theme="dark"] .peach{background:#423329;color:#dcb58d}
+[data-theme="dark"] .green{background:#263b32;color:#91bfaa}
+[data-theme="dark"] .composer{border-color:#44374f}
+@keyframes arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,70%,100%{opacity:.35;transform:translateY(0)}35%{opacity:1;transform:translateY(-3px)}}
+@media(min-height:900px){.welcome{padding-top:90px}.suggestions{margin-top:40px}.composer-area{padding-bottom:30px}}
+@media(min-width:1500px){.welcome{padding-top:85px}.topbar{padding:0 45px}.sidebar{width:284px}body.sidebar-collapsed .sidebar{margin-left:-284px}}
+@media(max-height:760px) and (min-width:761px){.welcome{padding-top:28px}.welcome-emblem{width:53px;height:53px;border-radius:17px;margin-bottom:17px}.welcome-emblem>svg{width:30px}.suggestions{margin-top:22px;gap:10px}.suggestion{padding:13px 16px}.suggestion h2{margin-top:8px}.suggestion-example{margin-top:9px;padding-top:8px}.welcome-note{margin-top:16px}.inspiration-card{padding:12px}.brand-row{margin-bottom:25px}.sidebar{padding-top:25px}}
+@media(max-width:1050px){.sidebar{width:240px;padding-left:16px;padding-right:16px}body.sidebar-collapsed .sidebar{margin-left:-240px}.topbar{padding:0 25px}.welcome{padding-left:26px;padding-right:26px}h1{font-size:37px}.composer-area{padding-left:26px;padding-right:26px}.privacy-note{display:none}.suggestion-example{font-size:8px}.workspace-name{display:none}.breadcrumb-divider{display:none}}
+@media(max-width:760px){.sidebar{position:fixed;inset:0 auto 0 0;width:268px;transform:translateX(-100%);transition:transform .25s;margin-left:0!important;box-shadow:12px 0 50px #21162c15}.sidebar.mobile-open{transform:translateX(0)}.sidebar-overlay{position:fixed;inset:0;background:#20152e55;border:0;z-index:25;backdrop-filter:blur(3px)}#open-sidebar{display:inline-flex}.topbar{height:64px;padding:0 17px;gap:8px}.topbar-left{gap:9px;max-width:calc(100% - 115px)}.current-title{font-size:11px}.demo-badge{font-size:9px;padding:5px 8px}.welcome{padding:35px 22px 24px;max-width:620px}.welcome-emblem{width:59px;height:59px;border-radius:18px;margin-bottom:24px}.welcome-emblem>svg{width:32px;height:32px}.eyebrow{font-size:8px;letter-spacing:1.4px}h1{font-size:35px;margin-top:16px;letter-spacing:-1.2px}.welcome-subtitle{font-size:11px}.suggestions{gap:11px;margin-top:27px}.suggestion{padding:15px}.suggestion h2{font-size:11px}.suggestion p{font-size:10px;min-height:30px}.suggestion-example{display:none}.suggestion-arrow{right:12px;top:20px}.suggestion-icon{width:29px;height:29px}.welcome-note{font-size:9px}.composer-area{padding:9px 17px 15px}.composer{padding:13px 11px 9px}.composer-footer{font-size:8px;justify-content:center;text-align:center}.enter-hint{display:none}.messages{padding:25px 20px}.message-bubble{font-size:12px;padding:12px 14px}.message{gap:9px}.message-avatar{width:27px;height:27px}.message-content{max-width:calc(100% - 36px)}}
+@media(max-width:380px){h1{font-size:30px}.welcome{padding-left:17px;padding-right:17px}.welcome-note{font-size:8px}.suggestion{padding:12px}.mobile-break{display:block}.composer-footer{font-size:7px}.model-version{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+  </style>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6L12 2Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m7 17 10-10M7 7h10v10"/></symbol>
+    <symbol id="i-write" viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15l-1 5Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-3-7-3-10-2v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8 14a7 7 0 1 1 8 0c-1 .8-1 2-1 4H9c0-2 0-3.2-1-4Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m8 13 7-7a3 3 0 0 1 4 4L9 20a5 5 0 0 1-7-7L12 3a1 1 0 0 1 7 7L9 20" transform="translate(2 0) scale(.85)"/><path d="m8 13 7-7a2 2 0 0 1 3 3l-8 8"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 3-.6 2.3-2 .9L5 5.5 3 9l1.8 1.6v2.8L3 15l2 3.5 2.4-.7 2 .9L10 21h4l.6-2.3 2-.9 2.4.7 2-3.5-1.8-1.6v-2.8L21 9l-2-3.5-2.4.7-2-.9L14 3h-4Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  </svg>
+
+  <button class="sidebar-overlay" id="sidebar-overlay" aria-label="Close navigation" tabindex="-1" hidden></button>
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand-row">
+      <a class="brand" href="./" aria-label="Nexa AI home"><span class="brand-mark"><svg><use href="#i-spark"/></svg></span><span>Nexa<span class="brand-ai"> AI</span></span></a>
+      <button class="icon-button collapse-button" id="collapse-sidebar" aria-label="Collapse sidebar" title="Collapse sidebar"><svg><use href="#i-panel"/></svg></button>
+    </div>
+    <button class="new-chat" id="new-chat"><svg><use href="#i-plus"/></svg><span>New chat</span><span class="shortcut" aria-hidden="true">⌘ K</span></button>
+    <div class="history-heading"><span>YOUR CONVERSATIONS</span><span id="history-count">3</span></div>
+    <nav class="history" id="chat-history" aria-label="Chat history"></nav>
+    <div class="sidebar-bottom">
+      <div class="inspiration-card">
+        <span class="mini-spark"><svg><use href="#i-spark"/></svg></span>
+        <h3>A little curiosity goes a long way.</h3>
+        <p>Big ideas start with a simple question. What’s yours?</p>
+        <span class="card-decoration" aria-hidden="true">✦</span>
+      </div>
+      <button class="sidebar-item" id="settings-button"><svg><use href="#i-settings"/></svg><span>Settings</span><svg class="trailing"><use href="#i-chevron"/></svg></button>
+      <button class="sidebar-item" id="theme-toggle" aria-pressed="false"><svg id="theme-icon"><use href="#i-moon"/></svg><span id="theme-label">Dark appearance</span><span class="theme-switch" aria-hidden="true"><span></span></span></button>
+      <div class="profile"><span class="avatar">JD</span><div><strong>Jamie Davis</strong><span>Personal workspace</span></div><span class="profile-badge">Free</span></div>
+    </div>
+    <span class="sidebar-footnote">A little more possible, every day.</span>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left"><button class="icon-button" id="open-sidebar" aria-label="Open sidebar" aria-expanded="false" aria-controls="sidebar"><svg><use href="#i-panel"/></svg></button><span class="workspace-name">Your workspace</span><span class="breadcrumb-divider">/</span><span class="current-title" id="current-title">New conversation</span></div>
+      <div class="demo-badge"><span></span>Frontend demo</div>
+    </header>
+
+    <div class="conversation-scroll" id="conversation-scroll">
+      <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-emblem"><svg><use href="#i-spark"/></svg><span class="little-star star-one">✦</span><span class="little-star star-two">✦</span></div>
+        <div class="eyebrow">A LITTLE INSPIRATION. ENDLESS POSSIBILITIES.</div>
+        <h1 id="welcome-title">Hello! How can I<br><span>help you today?</span></h1>
+        <p class="welcome-subtitle">Your AI assistant is ready to help.<br class="mobile-break"> Let’s make something great together.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-prompt="Help me write a thoughtful introduction for my personal website."><span class="suggestion-icon purple"><svg><use href="#i-write"/></svg></span><svg class="suggestion-arrow"><use href="#i-arrow"/></svg><h2>Write something</h2><p>Find the right words for any moment.</p><span class="suggestion-example">“A captivating personal introduction”</span></button>
+          <button class="suggestion" data-prompt="Explain artificial intelligence in simple terms."><span class="suggestion-icon blue"><svg><use href="#i-book"/></svg></span><svg class="suggestion-arrow"><use href="#i-arrow"/></svg><h2>Explain a concept</h2><p>Make complex things feel simple.</p><span class="suggestion-example">“How does artificial intelligence work?”</span></button>
+          <button class="suggestion" data-prompt="Generate some creative ideas for a side project."><span class="suggestion-icon peach"><svg><use href="#i-bulb"/></svg></span><svg class="suggestion-arrow"><use href="#i-arrow"/></svg><h2>Generate ideas</h2><p>A fresh perspective to get you going.</p><span class="suggestion-example">“Side projects worth getting excited about”</span></button>
+          <button class="suggestion" data-prompt="Help me write a JavaScript function to remove duplicates from an array."><span class="suggestion-icon green"><svg><use href="#i-code"/></svg></span><svg class="suggestion-arrow"><use href="#i-arrow"/></svg><h2>Help with coding</h2><p>Build, debug, and learn along the way.</p><span class="suggestion-example">“Let’s solve a JavaScript challenge”</span></button>
+        </div>
+        <p class="welcome-note"><svg><use href="#i-spark"/></svg>Your next great idea is just a conversation away.</p>
+      </section>
+      <section class="messages" id="messages" aria-label="Conversation" aria-live="polite" aria-relevant="additions" hidden></section>
+    </div>
+
+    <div class="composer-area">
+      <div class="composer-wrap">
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="message-input">Message Nexa AI</label>
+          <textarea id="message-input" rows="1" placeholder="Ask anything, or dream up something new..." maxlength="12000"></textarea>
+          <div class="composer-toolbar"><div class="composer-tools"><button type="button" class="icon-button" id="attach-button" aria-label="Attachments (demo only)" title="Attachments (demo only)"><svg><use href="#i-clip"/></svg></button><span class="tool-divider"></span><span class="model-label"><svg><use href="#i-spark"/></svg>Nexa AI<span class="model-version">Demo</span></span></div><div class="composer-tools"><span class="enter-hint">Enter to send</span><button type="button" class="icon-button" id="mic-button" aria-label="Microphone (demo only)" title="Microphone (demo only)"><svg><use href="#i-mic"/></svg></button><button type="submit" class="send-button" id="send-button" aria-label="Send message" disabled><svg><use href="#i-send"/></svg></button></div></div>
+        </form>
+        <div class="composer-footer"><span>Nexa AI can make mistakes. Always double-check important information.</span><span class="privacy-note"><svg><use href="#i-shield"/></svg>Just you and your ideas</span></div>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading"><div><span class="eyebrow">MAKE YOURSELF AT HOME</span><h2 id="settings-title">Your preferences</h2></div><button class="icon-button" id="close-settings" aria-label="Close settings"><svg><use href="#i-close"/></svg></button></div>
+    <label class="setting-row" for="theme-select"><span><strong>Appearance</strong><small>A space that feels like you.</small></span><select id="theme-select"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <div class="settings-note"><svg><use href="#i-shield"/></svg><p>This is a frontend-only demo. Replies are simulated, and conversations are saved only in this browser. No messages are sent to a server.</p></div>
+    <button class="clear-history" id="clear-history">Clear all conversations</button>
+  </dialog>
+  <script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const storageKey = "nexa-ai-conversations-v1";
+  const themeKey = "nexa-ai-theme";
+  const input = $("message-input");
+  const messages = $("messages");
+  const history = $("chat-history");
+  const settings = $("settings-dialog");
+  let chats = [];
+  let activeId = null;
+  let pendingReply = null;
+  let toastTimer;
+  let storageWarningShown = false;
+  let theme = "light";
+
+  function notify(message) {
+    clearTimeout(toastTimer);
+    $("toast").textContent = message;
+    $("toast").hidden = false;
+    toastTimer = setTimeout(() => { $("toast").hidden = true; }, 4500);
+  }
+
+  function storageError(error) {
+    console.warn("Nexa AI could not access browser storage:", error);
+    if (!storageWarningShown) {
+      notify("Browser storage is unavailable. Changes will last for this visit only.");
+      storageWarningShown = true;
+    }
+  }
+
+  function saveChats() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(chats));
+    } catch (error) {
+      storageError(error);
+    }
+  }
+
+  function exampleChats() {
+    return [
+      { id: "example-1", title: "Ideas for a creative project", example: true, messages: [
+        { role: "user", text: "Can you suggest a creative weekend project?" },
+        { role: "assistant", text: "Absolutely! Try creating a tiny digital time capsule.\n\n1. Pick five photos that capture this season of your life.\n2. Write a short letter to your future self.\n3. Design a simple webpage to bring it all together.\n\nKeep it personal, keep it small, and enjoy making something just for you.\n\nThis is a sample conversation with a simulated reply." }
+      ] },
+      { id: "example-2", title: "Making sense of machine learning", example: true, messages: [
+        { role: "user", text: "What is machine learning?" },
+        { role: "assistant", text: "Think of machine learning as learning from examples instead of a rulebook.\n\nIf you show a computer many labeled photos of cats and dogs, it can learn patterns that help it recognize a new photo. People provide examples, a model finds patterns, and we test how well it works on data it hasn't seen.\n\nThe key idea: it learns useful patterns, not human-like understanding.\n\nThis is a sample conversation with a simulated reply." }
+      ] },
+      { id: "example-3", title: "A better morning routine", example: true, messages: [
+        { role: "user", text: "Help me build a simple morning routine." },
+        { role: "assistant", text: "Let's start with a calm, realistic 20-minute routine.\n\n• 5 minutes: drink water and enjoy some natural light.\n• 5 minutes: stretch or take a short walk.\n• 5 minutes: write down your top priority for the day.\n• 5 minutes: do something you enjoy, without your phone.\n\nStart with just one habit tomorrow. Consistency matters more than a perfect morning.\n\nThis is a sample conversation with a simulated reply." }
+      ] }
+    ];
+  }
+
+  function validChats(value) {
+    return Array.isArray(value) && value.every((chat) =>
+      chat && typeof chat.id === "string" && typeof chat.title === "string" &&
+      Array.isArray(chat.messages) && chat.messages.every((message) =>
+        message && ["user", "assistant"].includes(message.role) && typeof message.text === "string"
+      )
+    );
+  }
+
+  function load() {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved !== null) {
+        const parsed = JSON.parse(saved);
+        if (!validChats(parsed)) throw new Error("Saved conversations have an invalid format.");
+        chats = parsed;
+      } else {
+        chats = exampleChats();
+      }
+      theme = localStorage.getItem(themeKey) === "dark" ? "dark" : "light";
+    } catch (error) {
+      console.warn("Nexa AI could not load saved preferences:", error);
+      notify("Saved conversations could not be loaded. A fresh workspace is ready.");
+      chats = [];
+    }
+  }
+
+  function setTheme(value, persist = true) {
+    theme = value;
+    document.documentElement.dataset.theme = value;
+    $("theme-label").textContent = value === "dark" ? "Light appearance" : "Dark appearance";
+    $("theme-toggle").setAttribute("aria-pressed", String(value === "dark"));
+    $("theme-icon").firstElementChild.setAttribute("href", value === "dark" ? "#i-sun" : "#i-moon");
+    $("theme-select").value = value;
+    document.querySelector('meta[name="theme-color"]').content = value === "dark" ? "#18171e" : "#f8f7fc";
+    if (persist) {
+      try { localStorage.setItem(themeKey, value); } catch (error) { storageError(error); }
+    }
+  }
+
+  function icon(name) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    svg.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", `#i-${name}`);
+    svg.append(use);
+    return svg;
+  }
+
+  function renderHistory() {
+    history.replaceChildren();
+    $("history-count").textContent = chats.length;
+    if (!chats.length) {
+      const empty = document.createElement("p");
+      empty.className = "history-empty";
+      empty.textContent = "A fresh start. Your conversations will appear here when you say hello.";
+      history.append(empty);
+      return;
+    }
+    for (const [label, group] of [
+      ["Recent", chats.filter((chat) => !chat.example)],
+      ["A little inspiration", chats.filter((chat) => chat.example)]
+    ]) {
+      if (!group.length) continue;
+      const heading = document.createElement("div");
+      heading.className = "history-label";
+      heading.textContent = label;
+      history.append(heading);
+      group.forEach((chat) => {
+        const button = document.createElement("button");
+        button.className = `history-item${chat.id === activeId ? " active" : ""}`;
+        if (chat.id === activeId) button.setAttribute("aria-current", "true");
+        button.title = chat.title;
+        const title = document.createElement("span");
+        title.textContent = chat.title;
+        button.append(icon("chat"), title);
+        button.addEventListener("click", () => selectChat(chat.id));
+        history.append(button);
+      });
+    }
+  }
+
+  function appendMessage(message) {
+    const row = document.createElement("article");
+    row.className = `message ${message.role}`;
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    if (message.role === "assistant") avatar.append(icon("spark"));
+    else avatar.textContent = "JD";
+    const content = document.createElement("div");
+    content.className = "message-content";
+    const name = document.createElement("span");
+    name.className = "message-name";
+    name.textContent = message.role === "assistant" ? "Nexa AI · Demo" : "You";
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble";
+    // Code fences are rendered as text, never interpreted as HTML.
+    message.text.split(/```(?:javascript|js)?\n?([\s\S]*?)```/g).forEach((part, index) => {
+      if (index % 2) {
+        const pre = document.createElement("pre");
+        const code = document.createElement("code");
+        code.textContent = part.trim();
+        pre.append(code);
+        bubble.append(pre);
+      } else {
+        bubble.append(document.createTextNode(part));
+      }
+    });
+    content.append(name, bubble);
+    if (message.role === "assistant") {
+      const copy = document.createElement("button");
+      copy.className = "icon-button copy-button";
+      copy.setAttribute("aria-label", "Copy response");
+      copy.title = "Copy response";
+      copy.append(icon("copy"));
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(message.text);
+          notify("Response copied to clipboard.");
+        } catch (error) {
+          console.warn("Nexa AI could not copy the response:", error);
+          notify("Copy is unavailable in this browser. You can select and copy the response instead.");
+        }
+      });
+      content.append(copy);
+    }
+    row.append(avatar, content);
+    messages.append(row);
+  }
+
+  function showTyping() {
+    const row = document.createElement("div");
+    row.id = "typing-indicator";
+    row.className = "message assistant";
+    row.setAttribute("role", "status");
+    row.setAttribute("aria-label", "Nexa AI is typing");
+    const avatar = document.createElement("div");
+    avatar.className = "message-avatar";
+    avatar.append(icon("spark"));
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble typing-bubble";
+    bubble.setAttribute("aria-hidden", "true");
+    bubble.append(document.createElement("span"), document.createElement("span"), document.createElement("span"));
+    row.append(avatar, bubble);
+    messages.append(row);
+  }
+
+  function scrollToBottom() {
+    requestAnimationFrame(() => { $("conversation-scroll").scrollTop = $("conversation-scroll").scrollHeight; });
+  }
+
+  function renderConversation() {
+    const chat = chats.find((item) => item.id === activeId);
+    const hasMessages = Boolean(chat && chat.messages.length);
+    $("welcome").hidden = hasMessages;
+    messages.hidden = !hasMessages;
+    messages.replaceChildren();
+    $("current-title").textContent = chat ? chat.title : "New conversation";
+    if (chat) chat.messages.forEach(appendMessage);
+    if (pendingReply && pendingReply.chatId === activeId) showTyping();
+    syncInput();
+    scrollToBottom();
+  }
+
+  function syncInput() {
+    $("send-button").disabled = !input.value.trim() || Boolean(pendingReply);
+    input.style.height = "auto";
+    input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
+  }
+
+  function setMobileSidebar(open) {
+    $("sidebar").classList.toggle("mobile-open", open);
+    $("sidebar-overlay").hidden = !open;
+    $("open-sidebar").setAttribute("aria-expanded", String(open));
+    if (open) $("collapse-sidebar").focus();
+  }
+
+  function selectChat(id) {
+    activeId = id;
+    input.value = "";
+    renderHistory();
+    renderConversation();
+    setMobileSidebar(false);
+    input.focus();
+  }
+
+  function newChat() {
+    selectChat(null);
+  }
+
+  function demoResponse(text) {
+    const question = text.toLowerCase();
+    if (/\b(code|coding|javascript|function|array|debug|html|css|python)\b/.test(question)) {
+      return "Let's build something useful. Here's a small JavaScript example that removes duplicate values from an array:\n\n```javascript\nfunction uniqueValues(items) {\n  return [...new Set(items)];\n}\n\nuniqueValues([1, 2, 2, 3]); // [1, 2, 3]\n```\n\nSet keeps each primitive value once, and the spread syntax turns the result back into an array. The original array stays unchanged. For objects, you'll want to compare a unique property instead.\n\nThis is a predefined coding example, not an analysis of your code. Nexa AI is a frontend demo.";
+    }
+    if (/\b(write|writing|introduction|email|story|poem|draft|website)\b/.test(question)) {
+      return "A good first draft starts with a little personality. Here's an example introduction you can make your own:\n\n“Hi, I'm Jamie — a curious thinker, thoughtful maker, and believer in the power of simple ideas. I enjoy turning complex challenges into meaningful experiences, one small detail at a time.”\n\nTo personalize it:\n• Start with what you care about.\n• Add one specific thing you love doing.\n• Finish with the kind of connection you'd like to make.\n\nThis is a predefined writing sample. This frontend demo doesn't generate personalized content.";
+    }
+    if (/\b(explain|concept|intelligence|learning|understand|science)\b/.test(question)) {
+      return "Let's make a complex idea a little simpler: artificial intelligence.\n\nThink of AI as a tool that learns patterns from examples. A music app, for instance, can use listening patterns to suggest songs you might enjoy.\n\n1. Examples provide the learning material.\n2. A model learns patterns in those examples.\n3. The model uses those patterns to make predictions on new inputs.\n\nIt can be useful, but it doesn't understand the world the way a person does — and its answers need checking.\n\nThis is a predefined explanation of AI for demonstration purposes.";
+    }
+    if (/\b(idea|ideas|creative|brainstorm|project|inspiration)\b/.test(question)) {
+      return "Let's turn a spark of curiosity into something worth making. Here are a few creative side-project ideas:\n\n✦ A mood-to-music journal — a little home for how your day sounded.\n✦ A neighborhood field guide — collect hidden gems close to home.\n✦ A one-minute learning page — share one interesting idea each day.\n✦ A kindness generator — a collection of small, thoughtful things to do.\n\nPick the idea that makes you curious, then build the smallest version of it this weekend. Small starts are still starts.\n\nThese are predefined demo suggestions, not AI-generated recommendations.";
+    }
+    if (/\b(hello|hi|hey|greetings)\b/.test(question)) {
+      return "Hello, and welcome to Nexa AI! It's lovely to have you here.\n\nThink of this as your little space for big ideas. Try asking me to write an introduction, explain artificial intelligence, brainstorm a side project, or share a JavaScript example.\n\nA quick heads-up: I'm a frontend demo with predefined replies. No external AI service is connected, and your messages stay in this browser.";
+    }
+    if (/\b(thank|thanks)\b/.test(question)) {
+      return "You're very welcome! A little clarity can go a long way.\n\nIf you'd like to explore more, try a writing prompt, a creative project idea, a simple explanation, or a coding example.\n\nJust a reminder: replies here are simulated for this frontend demo.";
+    }
+    return "That's a good place to start. Let's give your idea a little direction:\n\n1. What would a helpful outcome look like?\n2. What do you already know, and what's still unclear?\n3. What's one small step you could take next?\n\nI'm a frontend demo, so I can't answer every question or look up live information. Try a prompt with “write”, “explain”, “ideas”, or “coding” to explore the example responses.\n\nYour curiosity is the best starting point.";
+  }
+
+  function sendMessage(text) {
+    const value = text.trim();
+    if (!value || pendingReply) return;
+    let chat = chats.find((item) => item.id === activeId);
+    if (!chat) {
+      chat = { id: `chat-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, title: value.slice(0, 42) + (value.length > 42 ? "…" : ""), messages: [] };
+      chats.unshift(chat);
+      activeId = chat.id;
+    }
+    chat.messages.push({ role: "user", text: value });
+    input.value = "";
+    const chatId = chat.id;
+    pendingReply = { chatId, timer: null };
+    saveChats();
+    renderHistory();
+    renderConversation();
+    setMobileSidebar(false);
+    pendingReply.timer = setTimeout(() => {
+      const target = chats.find((item) => item.id === chatId);
+      if (target) target.messages.push({ role: "assistant", text: demoResponse(value) });
+      pendingReply = null;
+      saveChats();
+      if (activeId === chatId) {
+        $("typing-indicator")?.remove();
+        appendMessage(target.messages[target.messages.length - 1]);
+        scrollToBottom();
+      }
+      syncInput();
+    }, 1100 + Math.min(value.length * 5, 800));
+    input.focus();
+  }
+
+  $("chat-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    sendMessage(input.value);
+  });
+  input.addEventListener("input", syncInput);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      sendMessage(input.value);
+    }
+  });
+  document.querySelectorAll(".suggestion").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (pendingReply) notify("Just a moment — Nexa is finishing a reply.");
+      else sendMessage(button.dataset.prompt);
+    });
+  });
+  $("new-chat").addEventListener("click", newChat);
+  document.querySelector(".brand").addEventListener("click", (event) => { event.preventDefault(); newChat(); });
+  $("theme-toggle").addEventListener("click", () => setTheme(theme === "dark" ? "light" : "dark"));
+  $("theme-select").addEventListener("change", (event) => setTheme(event.target.value));
+  $("settings-button").addEventListener("click", () => { setMobileSidebar(false); settings.showModal(); });
+  $("close-settings").addEventListener("click", () => settings.close());
+  settings.addEventListener("click", (event) => {
+    const bounds = settings.getBoundingClientRect();
+    if (event.target === settings && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) settings.close();
+  });
+  $("clear-history").addEventListener("click", () => {
+    if (pendingReply) clearTimeout(pendingReply.timer);
+    pendingReply = null;
+    chats = [];
+    saveChats();
+    settings.close();
+    newChat();
+    notify("Conversations cleared. A fresh start awaits.");
+  });
+  $("attach-button").addEventListener("click", () => notify("Attachments are a preview only. This demo doesn't upload files."));
+  $("mic-button").addEventListener("click", () => notify("Voice input is a preview only. Type your message to start a conversation."));
+  $("collapse-sidebar").addEventListener("click", () => {
+    if (matchMedia("(max-width: 760px)").matches) setMobileSidebar(false);
+    else document.body.classList.add("sidebar-collapsed");
+    $("open-sidebar").focus();
+  });
+  $("open-sidebar").addEventListener("click", () => {
+    if (matchMedia("(max-width: 760px)").matches) setMobileSidebar(true);
+    else { document.body.classList.remove("sidebar-collapsed"); $("collapse-sidebar").focus(); }
+  });
+  $("sidebar-overlay").addEventListener("click", () => { setMobileSidebar(false); $("open-sidebar").focus(); });
+  document.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      if (!settings.open) newChat();
+    }
+    if (event.key === "Escape" && $("sidebar").classList.contains("mobile-open")) {
+      setMobileSidebar(false);
+      $("open-sidebar").focus();
+    }
+  });
+  matchMedia("(max-width: 760px)").addEventListener("change", () => setMobileSidebar(false));
+  load();
+  setTheme(theme, false);
+  renderHistory();
+  renderConversation();
+})();
+
+  </script>
+</body>
+</html>
